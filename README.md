@@ -13,7 +13,7 @@ Tecnicamente, o sorteio gera uma **permutação sem pontos fixos** (*derangement
 
 ## Tecnologias
 
-- **Java 17** + **Spring Boot 3** (Web, Mail e Validation)
+- **Java 25** + **Spring Boot 3.5** (Web, Mail e Validation)
 - **HTML, CSS e JavaScript** no frontend (servido pelo próprio Spring Boot)
 - **JUnit 5** nos testes do sorteio
 
