@@ -19,7 +19,7 @@ Tecnicamente, o sorteio gera uma **permutação sem pontos fixos** (*derangement
 
 ## Como rodar
 
-Pré-requisitos: Java 17+ e Maven.
+Pré-requisitos: Java 25 e Maven 3.6.3+.
 
 Configure as variáveis de ambiente do e-mail que vai enviar os resultados.
 Para Gmail, ative a verificação em duas etapas e gere uma **senha de app** — nunca use a senha normal da conta.
