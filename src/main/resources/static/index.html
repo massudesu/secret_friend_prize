@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secret Friend Prize — Sorteio de Amigo Secreto</title>
+    <meta name="description" content="Sorteie o amigo secreto e envie o resultado para cada participante por e-mail, em segredo.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="card">
+    <header>
+        <div class="gift" aria-hidden="true">🎁</div>
+        <h1>Secret Friend Prize</h1>
+        <p>Adicione os participantes, clique em sortear e cada pessoa recebe
+           por e-mail o nome que tirou. Ninguém tira a si mesmo e todo mundo
+           é tirado exatamente uma vez.</p>
+    </header>
+
+    <form id="draw-form">
+        <div id="participants"></div>
+
+        <button type="button" id="add-participant" class="btn btn-secondary">
+            + Adicionar participante
+        </button>
+
+        <button type="submit" id="draw-button" class="btn btn-primary">
+            🎲 Sortear e enviar e-mails
+        </button>
+
+        <p id="status" role="status" aria-live="polite"></p>
+    </form>
+
+    <footer>
+        <p>Feito com Java + Spring Boot por
+           <a href="https://github.com/massudesu" target="_blank" rel="noopener">Nicolas Massuda</a>
+        </p>
+    </footer>
+</main>
+
+<template id="participant-template">
+    <div class="participant">
+        <input type="text" class="name" placeholder="Nome" required>
+        <input type="email" class="email" placeholder="E-mail" required>
+        <button type="button" class="remove" aria-label="Remover participante">✕</button>
+    </div>
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>

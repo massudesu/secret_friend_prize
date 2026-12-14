@@ -1,0 +1,159 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: linear-gradient(135deg, #7b1e3b 0%, #b8325f 45%, #e8875a 100%);
+    color: #2b2b2b;
+}
+
+.card {
+    width: 100%;
+    max-width: 560px;
+    background: #fffaf5;
+    border-radius: 24px;
+    padding: 2.5rem 2rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.gift {
+    font-size: 3.5rem;
+    line-height: 1;
+}
+
+h1 {
+    margin: 0.75rem 0;
+    font-size: 2rem;
+    color: #7b1e3b;
+}
+
+header p {
+    color: #5c4a42;
+    line-height: 1.55;
+}
+
+.participant {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr auto;
+    gap: 0.6rem;
+    margin-bottom: 0.8rem;
+}
+
+.participant input {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 2px solid #ead9ce;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: #fff;
+    transition: border-color 0.2s;
+}
+
+.participant input:focus {
+    outline: none;
+    border-color: #b8325f;
+}
+
+.remove {
+    width: 44px;
+    border: 0;
+    border-radius: 12px;
+    background: #f3e2d8;
+    color: #7b1e3b;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.remove:hover {
+    background: #eccdbd;
+}
+
+.btn {
+    width: 100%;
+    padding: 0.95rem;
+    border: 0;
+    border-radius: 999px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.btn-secondary {
+    margin: 0.5rem 0 1rem;
+    background: transparent;
+    border: 2px dashed #b8325f;
+    color: #b8325f;
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #7b1e3b, #b8325f);
+    color: #fff;
+    box-shadow: 0 10px 24px rgba(123, 30, 59, 0.35);
+}
+
+#status {
+    min-height: 1.5rem;
+    margin-top: 1.25rem;
+    text-align: center;
+    font-weight: 600;
+}
+
+#status.success {
+    color: #1e7b3b;
+}
+
+#status.error {
+    color: #b3261e;
+}
+
+footer {
+    margin-top: 2rem;
+    text-align: center;
+    color: #8a7468;
+    font-size: 0.9rem;
+}
+
+footer a {
+    color: #b8325f;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+@media (max-width: 520px) {
+    .participant {
+        grid-template-columns: 1fr auto;
+    }
+
+    .participant .email {
+        grid-column: 1 / -1;
+        order: 3;
+    }
+
+    .card {
+        padding: 2rem 1.25rem;
+    }
+}
