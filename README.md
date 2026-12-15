@@ -19,15 +19,27 @@ Tecnicamente, o sorteio gera uma **permutação sem pontos fixos** (*derangement
 
 ## Como rodar
 
-Pré-requisitos: Java 25 e Maven 3.6.3+.
+Pré-requisito: Java 25. O Maven não precisa estar instalado: o projeto inclui o
+**Maven Wrapper** (`mvnw` / `mvnw.cmd`), que baixa o Maven 3.9.16 sozinho na
+primeira execução.
 
 Configure as variáveis de ambiente do e-mail que vai enviar os resultados.
 Para Gmail, ative a verificação em duas etapas e gere uma **senha de app** — nunca use a senha normal da conta.
 
+No Windows (PowerShell):
+
+```powershell
+$env:MAIL_USERNAME = "seuemail@gmail.com"
+$env:MAIL_PASSWORD = "sua-senha-de-app"
+.\mvnw.cmd spring-boot:run
+```
+
+No Linux/macOS:
+
 ```bash
 export MAIL_USERNAME="seuemail@gmail.com"
 export MAIL_PASSWORD="sua-senha-de-app"
-mvn spring-boot:run
+./mvnw spring-boot:run
 ```
 
 Depois abra <http://localhost:8080> no navegador, cadastre os participantes e clique em **Sortear e enviar e-mails**.
@@ -61,6 +73,7 @@ Resposta:
 
 ```text
 secret_friend_prize/
+├── mvnw / mvnw.cmd     # Maven Wrapper (dispensa instalar o Maven)
 ├── pom.xml
 └── src/
     ├── main/
