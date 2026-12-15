@@ -18,6 +18,17 @@ public class EmailService {
         this.from = from;
     }
 
+    /**
+     * Falha antes do sorteio se o e-mail remetente não estiver configurado,
+     * para ninguém receber resultado de um sorteio que depois dá erro.
+     */
+    public void validateConfigured() {
+        if (from == null || from.isBlank()) {
+            throw new IllegalArgumentException(
+                    "Configure MAIL_USERNAME e MAIL_PASSWORD antes de sortear.");
+        }
+    }
+
     public void sendDrawResult(Participant giver, Participant receiver) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom(from);

@@ -30,9 +30,29 @@ public class DrawController {
     @PostMapping
     public ResponseEntity<Map<String, Object>> draw(@Valid @RequestBody DrawRequest request) {
         validateUnique(request);
+        emailService.validateConfigured();
 
         Map<Participant, Participant> result = drawService.draw(request.participants());
-        result.forEach(emailService::sendDrawResult);
+        int sent = 0;
+        try {
+            for (Map.Entry<Participant, Participant> entry : result.entrySet()) {
+                emailService.sendDrawResult(entry.getKey(), entry.getValue());
+                sent++;
+            }
+        } catch (RuntimeException ex) {
+            // SMTP não é transacional: se falhar no meio, parte dos
+            // participantes já recebeu o resultado deste sorteio.
+            // A mensagem precisa dizer quantos foram, porque sortear de
+            // novo geraria resultados conflitantes para quem já recebeu.
+            if (sent == 0) {
+                throw new IllegalStateException(
+                        "Nenhum e-mail foi enviado. Verifique a configuração de e-mail e tente novamente.", ex);
+            }
+            throw new IllegalStateException(
+                    sent + " de " + result.size() + " e-mails foram enviados antes do erro. "
+                            + "Não sorteie de novo sem avisar os participantes: quem já recebeu "
+                            + "ficaria com dois resultados diferentes.", ex);
+        }
 
         // O resultado nunca volta para a tela: cada pessoa recebe
         // apenas o nome que tirou, no próprio e-mail.
